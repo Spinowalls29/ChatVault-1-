@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "ChatVault – AI Chat Exporter",
+  "version": "1.0.0",
+  "description": "Select, arrange and export ChatGPT conversations as a ZIP with ChatVault.",
+  "permissions": ["storage", "downloads", "activeTab", "sidePanel"],
+  "host_permissions": ["https://chatgpt.com/*"],
+  "action": { "default_title": "Open ChatVault" },
+  "side_panel": { "default_path": "popup.html" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*"],
+    "js": ["content.js"],
+    "css": ["content.css"],
+    "run_at": "document_idle"
+  }]
+}

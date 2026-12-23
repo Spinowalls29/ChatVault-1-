@@ -1,0 +1,18 @@
+/* Controls belong to the chat row, with visibility independent of page hover rules. */
+.gce-row { position: relative !important; }
+.gce-row a[href*="/c/"] { padding-inline-end: 44px !important; }
+.gce-row button, .gce-row [role="button"] {
+  visibility: hidden !important; pointer-events: none !important;
+}
+.gce-row > gce-chat-checkbox.gce-check {
+  all: initial !important; position: absolute !important; inset: auto 5px auto auto !important;
+  top: 50% !important; transform: translateY(-50%) !important;
+  width: 30px !important; height: 30px !important;
+  display: block !important; visibility: visible !important; opacity: 1 !important;
+  pointer-events: auto !important; z-index: 20 !important;
+}
+#gce-save-error {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  z-index: 2147483647; max-width: 420px; padding: 12px 16px;
+  border-radius: 9px; background: #b42318; color: white; font: 14px/1.4 system-ui, sans-serif;
+}

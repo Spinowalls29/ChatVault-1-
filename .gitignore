@@ -1,0 +1,16 @@
+# Local credentials and private configuration
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Generated files and chat exports
+node_modules/
+*.zip
+*.crx
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

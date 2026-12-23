@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatVault – AI Chat Exporter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <header>
+    <svg class="logo" width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 15 12 8h24l4 7H8Z"/><path d="M10 15v24l7-5h19a2 2 0 0 0 2-2V15"/><path d="M20 23h8"/>
+      </g>
+    </svg>
+    <div><h1>ChatVault</h1><p>AI Chat Exporter</p></div>
+  </header>
+
+  <button id="toggle" class="mode" role="switch" aria-checked="false" aria-label="Selection mode" disabled>
+    <span><strong>Selection mode</strong><small id="modeHelp">Choose chats from the sidebar</small></span>
+    <span class="switch" aria-hidden="true"><i></i></span>
+  </button>
+
+  <section class="selection" aria-labelledby="selectionTitle">
+    <div class="heading"><h2 id="selectionTitle">Selected chats</h2><span id="count">0 chats</span></div>
+    <div class="collection">
+      <div id="empty"><p>Your collection starts here</p><small>Turn on selection mode, then choose chats from your AI chat sidebar.</small></div>
+      <ol id="list" aria-label="Selected chats in export order"></ol>
+      <div id="scrollTrack" class="scroll-track">
+        <div id="scrollHandle" class="scroll-handle" role="scrollbar" tabindex="0"
+             aria-label="Scroll selected chats" aria-controls="list" aria-orientation="vertical"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      </div>
+    </div>
+    <div class="list-tools"><p id="orderHint">Drag to arrange</p><button id="resetOrder" class="reset-order" title="Restore the order you selected the chats" disabled>Reset order</button><button id="clear" disabled>Clear</button></div>
+  </section>
+
+  <footer>
+    <div class="platform" id="platformPicker">
+      <button id="platformToggle" class="platform-toggle" aria-label="Choose AI platform. Current platform ChatGPT" aria-expanded="false" aria-controls="platformMenu" title="Choose AI platform">
+        <img src="assets/chatgpt.svg" width="25" height="25" alt="ChatGPT">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 6 3 3 3-3"/></svg>
+      </button>
+      <div class="search-wrap">
+        <input id="platformSearch" type="search" placeholder="Search websites" aria-label="Search supported AI platforms" aria-controls="platformOptions" autocomplete="off" spellcheck="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+      </div>
+      <div id="platformMenu" class="platform-menu" hidden>
+        <p class="menu-label">Available platforms</p>
+        <div id="platformOptions" role="listbox" aria-label="Supported platforms">
+          <button id="chatgptOption" role="option" aria-selected="true">
+            <img src="assets/chatgpt.svg" width="22" height="22" alt="">
+            <span>ChatGPT<small>chatgpt.com</small></span><span class="platform-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+        <p id="noPlatforms" hidden>No matching platforms. ChatGPT is currently supported.</p>
+      </div>
+    </div>
+    <div class="download-area">
+      <button id="download" disabled>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+        <span id="downloadLabel">Download ZIP</span>
+      </button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </div>
+  </footer>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>
