@@ -9,11 +9,7 @@
 <body>
 <main>
   <header>
-    <svg class="logo" width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8 15 12 8h24l4 7H8Z"/><path d="M10 15v24l7-5h19a2 2 0 0 0 2-2V15"/><path d="M20 23h8"/>
-      </g>
-    </svg>
+    <img class="logo" src="assets/chatvault.svg" width="30" height="30" alt="" aria-hidden="true">
     <div><h1>ChatVault</h1><p>AI Chat Exporter</p></div>
   </header>
 
@@ -66,6 +62,16 @@
     </div>
   </footer>
 </main>
+<dialog id="clearDialog" class="clear-dialog" aria-labelledby="clearTitle" aria-describedby="clearDescription">
+  <div class="clear-dialog-content">
+    <h2 id="clearTitle">Clear selected chats?</h2>
+    <p id="clearDescription">This removes the saved selection from ChatVault. Your original chats stay intact.</p>
+    <div class="clear-dialog-actions">
+      <button id="cancelClear" type="button" autofocus>Cancel</button>
+      <button id="confirmClear" type="button">Clear selection</button>
+    </div>
+  </div>
+</dialog>
 <script src="popup.js"></script>
 </body>
 </html>

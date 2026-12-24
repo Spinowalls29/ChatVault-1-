@@ -94,3 +94,21 @@ input::-webkit-search-cancel-button { display: none; }
 #status:not(:empty) { padding-top: 8px; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+
+.clear-dialog {
+  width: calc(100% - 32px); max-width: 340px; padding: 0;
+  border: 1px solid #70333c; border-radius: 12px;
+  background: #211719; color: var(--text);
+  box-shadow: 0 12px 32px #0006;
+}
+.clear-dialog::backdrop { background: #0009; }
+.clear-dialog-content { padding: 18px; }
+.clear-dialog h2 { color: #ff929b; font-size: 16px; font-weight: 650; }
+.clear-dialog p { color: #c6b6b8; font-size: 13px; line-height: 1.5; margin: 8px 0 18px; }
+.clear-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.clear-dialog-actions button { border-radius: 6px; padding: 8px 12px; font-weight: 600; }
+#cancelClear { background: #302426; border: 1px solid #50363b; }
+#cancelClear:hover { background: #402d31; }
+#confirmClear { background: #c33d4c; color: #fff; }
+#confirmClear:hover { background: #dc4d5d; }

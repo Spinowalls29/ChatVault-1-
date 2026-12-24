@@ -5,7 +5,8 @@
   "description": "Select, arrange and export ChatGPT conversations as a ZIP with ChatVault.",
   "permissions": ["storage", "downloads", "activeTab", "sidePanel"],
   "host_permissions": ["https://chatgpt.com/*"],
-  "action": { "default_title": "Open ChatVault" },
+  "icons": { "16": "assets/icons/icon-16.png", "32": "assets/icons/icon-32.png", "48": "assets/icons/icon-48.png", "128": "assets/icons/icon-128.png" },
+  "action": { "default_title": "Open ChatVault", "default_icon": { "16": "assets/icons/icon-16.png", "32": "assets/icons/icon-32.png", "48": "assets/icons/icon-48.png", "128": "assets/icons/icon-128.png" } },
   "side_panel": { "default_path": "popup.html" },
   "background": { "service_worker": "background.js" },
   "content_scripts": [{

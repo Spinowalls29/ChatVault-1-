@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-let enabled = false, selected = [], busy = false, confirmingClear = false;
+let enabled = false, selected = [], busy = false;
 let drag = null;
 function finishDrag(commit) {
   if (!drag) return;
@@ -71,7 +71,6 @@ function render() {
   $('empty').hidden = selected.length > 0;
   $('resetOrder').disabled = busy || selected.length < 2 || selected.every((chat, index) => index === 0 || selected[index-1].selectionOrder <= chat.selectionOrder);
   $('clear').disabled = !selected.length || busy; $('download').disabled = !selected.length || busy;
-  $('clear').textContent = confirmingClear ? 'Confirm clear' : 'Clear';
   $('downloadLabel').textContent = busy ? 'Preparing ZIP…' : 'Download ZIP';
   $('download').setAttribute('aria-busy', String(busy));
   const scrollTop = $('list').scrollTop;
@@ -102,7 +101,6 @@ function render() {
   requestAnimationFrame(updateScrollbar);
 }
 function saveSelection() {
-  confirmingClear = false;
   chrome.storage.local.set({gceSelected: selected}).catch(() => {
     $('status').textContent = 'Could not save the selection. Reopen the extension and try again.';
   });
@@ -127,7 +125,7 @@ chrome.storage.local.get(['gceEnabled','gceSelected'], d => {
 chrome.storage.onChanged.addListener((c, area) => {
   if (area !== 'local') return;
   if (c.gceEnabled) enabled = !!c.gceEnabled.newValue;
-  if (c.gceSelected) { selected = c.gceSelected.newValue || []; confirmingClear = false; rememberSelectionOrder(); }
+  if (c.gceSelected) { selected = c.gceSelected.newValue || []; rememberSelectionOrder(); }
   render();
 });
 $('toggle').onclick = async () => {
@@ -151,7 +149,13 @@ $('toggle').onclick = async () => {
   $('toggle').disabled = false;
 };
 $('clear').onclick = () => {
-  if (!confirmingClear) { confirmingClear = true; render(); $('status').textContent = 'Click Confirm clear to remove the saved selection.'; return; }
+  if (!selected.length || busy) return;
+  $('clearDialog').showModal();
+};
+$('cancelClear').onclick = () => $('clearDialog').close();
+$('confirmClear').onclick = () => {
+  $('clearDialog').close();
+  if (busy || !selected.length) return;
   selected = []; saveSelection(); $('status').textContent = 'Saved selection cleared.';
 };
 $('resetOrder').onclick = () => {
